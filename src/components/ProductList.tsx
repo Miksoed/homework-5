@@ -1,0 +1,22 @@
+import type { FavoritesProps, Product } from '../types'
+import ProductCard from './ProductCard'
+
+interface ProductListProps extends FavoritesProps {
+  products: Product[]
+}
+
+export default function ProductList({ products, favoriteIds, onToggleFavorite }: ProductListProps) {
+  return (
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((product) => (
+        <li key={product.id} className="grid min-w-0">
+          <ProductCard
+            product={product}
+            isFavorite={favoriteIds.includes(product.id)}
+            onToggleFavorite={onToggleFavorite}
+          />
+        </li>
+      ))}
+    </ul>
+  )
+}
